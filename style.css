@@ -1,0 +1,445 @@
+
+/* Basic page settings */
+
+/* ================= BASIC PAGE SETTINGS ================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08111f;
+    color: #edf4ff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+
+.top-header {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 4%;
+    background-color: #111f34;
+    color: white;
+    border-bottom: 1px solid #2a3d59;
+    gap: 20px;
+}
+
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    background: #287ee8;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* Pseudo-element example */
+
+.logo::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: white;
+    margin-top: 3px;
+}
+
+.banner h1 {
+    color: #54a5ff;
+    letter-spacing: 3px;
+}
+
+.banner h1::first-letter {
+    color: white;
+    font-size: 38px;
+}
+
+.banner p {
+    color: #91a8c5;
+    font-size: 9px;
+}
+
+/* ================= NAVIGATION BAR ================= */
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #aebed3;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* Unvisited link */
+
+nav a:link {
+    color: #aebed3;
+}
+
+/* Visited link */
+
+nav a:visited {
+    color: #b8a2e8;
+}
+
+/* Hover pseudo-class */
+
+nav a:hover {
+    color: #54a5ff;
+    background: #1b3454;
+}
+
+/* Active pseudo-class */
+
+nav a:active {
+    color: white;
+    background: #287ee8;
+    transform: scale(0.95);
+}
+
+/* Structural pseudo-classes */
+
+nav a:first-child {
+    border-left: 3px solid #54a5ff;
+}
+
+nav a:last-child {
+    border-right: 3px solid #54a5ff;
+}
+
+nav a:nth-child(2) {
+    color: #39d6a0;
+}
+
+/* Focus pseudo-class */
+
+nav a:focus {
+    outline: 2px solid #54a5ff;
+    outline-offset: 3px;
+}
+
+/* ================= SYSTEM TIME ================= */
+
+.system-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #39d6a0;
+    font-size: 11px;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #39d6a0;
+    border-radius: 50%;
+}
+
+.online-dot:empty {
+    box-shadow: 0 0 10px #39d6a0;
+}
+
+#clock {
+    color: white;
+    margin-left: 10px;
+    font-family: monospace;
+}
+
+/* ================= BUTTON STYLING ================= */
+
+button {
+    background: #287ee8;
+    border: 0;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+/* Hover */
+
+button:hover {
+    background: #1765c3;
+    transform: translateY(-2px);
+}
+
+/* Active */
+
+button:active {
+    background: #e04b4b;
+    transform: scale(0.95);
+}
+
+/* Focus */
+
+button:focus {
+    outline: 2px solid #54a5ff;
+    outline-offset: 4px;
+}
+
+/* Disabled button */
+
+button:disabled {
+    background: #596579;
+    color: #aebed3;
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+}
+
+/* Dispatch button */
+
+.Dispatch-button button {
+    background: #287ee8;
+}
+
+/* ================= MAIN PAGE ================= */
+
+.page {
+    padding: 35px 5%;
+}
+
+.page p {
+    color: #91a8c5;
+}
+
+/* ================= KPI CARDS ================= */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+/* Common card background */
+
+.kpi-card,
+.panel {
+    background: #14243a;
+    border: 1px solid #2a4262;
+    border-radius: 12px;
+}
+
+/* Card design */
+
+.kpi-card {
+    padding: 22px;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+
+.kpi-card:hover {
+    border-color: #438cff;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(40, 126, 232, 0.2);
+}
+
+/* First card */
+
+.kpi-card:first-child {
+    border-top: 3px solid #39d6a0;
+}
+
+/* Last card */
+
+.kpi-card:last-child {
+    border-bottom: 3px solid #54a5ff;
+}
+
+/* Second card */
+
+.kpi-card:nth-child(2) {
+    background: #172b45;
+}
+
+/* Odd cards */
+
+.kpi-card:nth-child(odd) {
+    border-left: 3px solid #287ee8;
+}
+
+/* Even cards */
+
+.kpi-card:nth-child(even) {
+    border-left: 3px solid #39d6a0;
+}
+
+/* Card labels */
+
+.kpi-card span {
+    color: #91a8c5;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* Card numbers */
+
+.kpi-card h2 {
+    color: #54a5ff;
+    font-size: 29px;
+    margin: 14px 0 8px;
+}
+
+/* Card descriptions */
+
+.kpi-card p {
+    color: #91a8c5;
+    font-size: 12px;
+}
+
+/* ================= FORM STATE PSEUDO-CLASSES ================= */
+
+/* General input styling */
+
+input,
+select,
+textarea {
+    background: #14243a;
+    color: white;
+    border: 1px solid #2a4262;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: inherit;
+    margin: 8px 0;
+}
+
+/* Focus */
+
+input:focus,
+select:focus,
+textarea:focus {
+    border: 2px solid #54a5ff;
+    outline: 2px solid rgba(84, 165, 255, 0.2);
+    background: #1b3454;
+}
+
+/* Checked checkbox */
+
+input:checked {
+    accent-color: #39d6a0;
+}
+
+/* Disabled input */
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background: #596579;
+    color: #aebed3;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Enabled input */
+
+input:enabled {
+    border-left: 3px solid #39d6a0;
+}
+
+/* Required input */
+
+input:required {
+    border-left: 4px solid orange;
+}
+
+/* Valid input */
+
+input:valid {
+    border-color: #39d6a0;
+}
+
+/* Invalid input */
+
+input:invalid {
+    border-color: #e04b4b;
+}
+
+/* Do not style checkboxes like text fields */
+
+input:not([type="checkbox"]):not([type="radio"]) {
+    max-width: 100%;
+}
+
+/* ================= PSEUDO-ELEMENT EXAMPLES ================= */
+
+/* Before element */
+
+.kpi-card h2::before {
+    content: "● ";
+    color: #39d6a0;
+    font-size: 12px;
+}
+
+/* After element */
+
+.kpi-card h2::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    background: #54a5ff;
+    margin-top: 5px;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 900px) {
+
+    .top-header {
+        flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .system-time {
+        margin: 10px 0;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 20px 4%;
+    }
+}
