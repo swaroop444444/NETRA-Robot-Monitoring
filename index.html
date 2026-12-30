@@ -1,75 +1,373 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>NETRA Robot Monitoring System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <!-- Header portion of the page-->
+
+    <!-- ================= HEADER ================= -->
+
     <header class="top-header">
+
+        <!-- LOGO -->
+
         <div class="banner">
-            <!-- Logo-->
+
             <div class="logo">
                 N
-           </div>
-            <div>
-                <h1> NETRA </h1>
-                <p>ROBOT MiSSION CONTROL</p>
             </div>
+
+            <div>
+                <h1>NETRA</h1>
+                <p>ROBOT MISSION CONTROL</p>
+            </div>
+
         </div>
 
-        <!-- Navigation bar-->
+
+        <!-- NAVIGATION -->
+
         <nav class="navbar">
-            <a href="google.com">Dashboard</a>
-            <a href="#">Telemetry</a>
-            <a href="#">Fleet</a>
-            <a href="#">Alerts</a>
+
+            <a href="#dashboard">Dashboard</a>
+
+            <a href="#telemetry">Telemetry</a>
+
+            <a href="#fleet">Fleet</a>
+
+            <a href="#alerts">Alerts</a>
+
         </nav>
 
-        <!-- System time-->
+
+        <!-- SYSTEM STATUS AND CLOCK -->
+
         <div class="system-time">
-            <span class="online-dot"></span> 
-            <span>SYSTEM ONLINE</span> 
+
+            <span class="online-dot"></span>
+
+            <span>SYSTEM ONLINE</span>
+
             <strong id="clock">--:--:--</strong>
+
         </div>
+
+
+        <!-- DISPATCH BUTTON -->
 
         <div class="Dispatch-button">
-            <button>+DISPATCH MISSION</button>
+
+            <button id="dispatch-btn">
+                + DISPATCH MISSION
+            </button>
+
         </div>
+
     </header>
 
-    <!-- ================= MAIN DASHBOARD ================= --> 
-     <main class="page"> 
-        <!-- ================= KPI CARDS ================= --> <!-- Displays important fleet statistics --> 
-         <section class="kpi-grid"> 
-            <article class="kpi-card"> 
-                <span>ROVERS ONLINE</span> 
-                <h2 id="online-count">6 / 6</h2> 
-                <p>Active rover units</p> 
-            </article> 
-            <article class="kpi-card"> 
+
+
+    <!-- ================= MAIN DASHBOARD ================= -->
+
+    <main class="page" id="dashboard">
+
+
+        <!-- ================= KPI CARDS ================= -->
+
+        <section class="kpi-grid">
+
+            <!-- ROVERS ONLINE -->
+
+            <article class="kpi-card">
+
+                <span>ROVERS ONLINE</span>
+
+                <h2 id="online-count">6 / 6</h2>
+
+                <p>Active rover units</p>
+
+            </article>
+
+
+            <!-- AVERAGE BATTERY -->
+
+            <article class="kpi-card">
+
                 <span>AVERAGE BATTERY</span>
-                <h2 id="average-battery">76%</h2> 
-                <p>Fleet battery level</p> 
-            </article> 
-            <article class="kpi-card"> 
-                <span>OPEN ALERTS</span> 
-                <h2 id="alert-count">0</h2> 
-                <p>Requires attention</p> 
-            </article> 
-            <article class="kpi-card"> 
-                <span>DISTANCE TODAY</span> 
-                <h2 id="distance">13.6 km</h2> 
-                <p>Total simulated distance</p> 
-            </article> 
+
+                <h2 id="average-battery">76%</h2>
+
+                <p>Fleet battery level</p>
+
+            </article>
+
+
+            <!-- OPEN ALERTS -->
+
+            <article class="kpi-card">
+
+                <span>OPEN ALERTS</span>
+
+                <h2 id="alert-count">0</h2>
+
+                <p>Requires attention</p>
+
+            </article>
+
+
+            <!-- DISTANCE TODAY -->
+
+            <article class="kpi-card">
+
+                <span>DISTANCE TODAY</span>
+
+                <h2 id="distance">13.6 km</h2>
+
+                <p>Total simulated distance</p>
+
+            </article>
+
         </section>
-        <!-- more sections are added here in later parts --> 
+
+
+
+        <!-- ================= TELEMETRY SECTION ================= -->
+
+        <section class="telemetry-section" id="telemetry">
+
+            <div class="section-heading">
+
+                <h2>ROVER TELEMETRY</h2>
+
+                <p>Real-time rover monitoring information</p>
+
+            </div>
+
+
+            <div class="telemetry-grid">
+
+                <article class="telemetry-card">
+
+                    <span>SELECTED ROVER</span>
+
+                    <h2 id="telemetry-id">R-01</h2>
+
+                </article>
+
+
+                <article class="telemetry-card">
+
+                    <span>BATTERY LEVEL</span>
+
+                    <h2 id="telemetry-battery">92%</h2>
+
+                </article>
+
+
+                <article class="telemetry-card">
+
+                    <span>TEMPERATURE</span>
+
+                    <h2 id="telemetry-temperature">32°C</h2>
+
+                </article>
+
+
+                <article class="telemetry-card">
+
+                    <span>SONAR DISTANCE</span>
+
+                    <h2 id="telemetry-sonar">120 cm</h2>
+
+                </article>
+
+
+                <article class="telemetry-card">
+
+                    <span>ROVER SPEED</span>
+
+                    <h2 id="telemetry-speed">1.2 m/s</h2>
+
+                </article>
+
+
+                <article class="telemetry-card">
+
+                    <span>LOCATION</span>
+
+                    <h2 id="telemetry-zone">Library</h2>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= FLEET SECTION ================= -->
+
+        <section class="fleet-section" id="fleet">
+
+            <div class="section-heading">
+
+                <h2>ROVER FLEET</h2>
+
+                <p>Monitor all six active rover units</p>
+
+            </div>
+
+
+            <!-- SEARCH BAR -->
+
+            <input
+                type="text"
+                id="rover-search"
+                placeholder="Search Rover ID or Zone..."
+            >
+
+
+            <!-- ROVER TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ROVER ID</th>
+
+                            <th>ZONE</th>
+
+                            <th>STATUS</th>
+
+                            <th>BATTERY</th>
+
+                            <th>TEMPERATURE</th>
+
+                            <th>SONAR</th>
+
+                            <th>SPEED</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="fleet-body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="fleet-note">
+                Click on a rover to view its telemetry information.
+            </p>
+
+        </section>
+
+
+
+        <!-- ================= ALERTS SECTION ================= -->
+
+        <section class="alerts-section" id="alerts">
+
+            <div class="section-heading">
+
+                <h2>SYSTEM ALERTS</h2>
+
+                <p>Monitor rover warnings and system conditions</p>
+
+            </div>
+
+
+            <div class="alert-box">
+
+                <span class="online-dot"></span>
+
+                <p id="alert-message">
+                    No active alerts. All rover systems operational.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <p>
+                NETRA Robot Mission Control |
+                Rover Monitoring Dashboard
+            </p>
+
+            <p>
+                System Status:
+                <span>Operational</span>
+            </p>
+
+        </footer>
+
+
     </main>
-    
-    <script src="script.js">  </script>
+
+
+
+    <!-- ================= JAVASCRIPT CONNECTION ================= -->
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
+
+<section id="dashboard" class="section-heading">
+  <div>
+    <h2>Fleet Overview</h2>
+    <p>Monitor all campus rover activities.</p>
+  </div>
+  <span class="live-tag">● LIVE MONITORING</span>
+</section>
+<section class="panel" id="fleet">
+  <div class="panel-title">
+    <div>
+      <h2>Fleet Management</h2>
+      <p>Campus rover information</p>
+    </div>
+    <!-- Search by rover ID or zone -->
+    <input type="search" id="rover-search"
+      placeholder="Search rover or zone...">
+  </div>
+<div class="table-container">
+  <table>
+    <thead><tr>
+      <th>Rover ID</th>
+      <th>Zone</th>
+      <th>Status</th>
+      <th>Battery</th>
+      <th>Temperature</th>
+      <th>Sonar Distance</th>
+      <th>Speed</th>
+    </tr></thead>
+    <tbody id="fleet-body"></tbody>
+  </table>
+</div>
+
 
             
